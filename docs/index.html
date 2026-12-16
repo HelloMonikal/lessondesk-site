@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#faf9f3">
+  <meta name="referrer" content="no-referrer">
+  <title>LessonDesk · 独立语言教师的本地教学工作台</title>
+  <meta name="description" content="用 LessonDesk 在 Mac 上整理 PDF、PPTX 和互动 HTML 课件，单独共享课堂窗口，记录每位学生的学习进度。体验一节中文示例课。">
+  <meta property="og:title" content="LessonDesk · 从备课到上课，一张课桌就够了">
+  <meta property="og:description" content="独立语言教师的本地教学工作台。管理课件、独立窗口授课、记录学生进度。">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://hellomonikal.github.io/lessondesk-site/assets/desk.webp">
+  <link rel="icon" href="./assets/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./style.css">
+  <script src="./site.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip" href="#main">跳到正文</a>
+  <header class="site-header">
+    <div class="wrap header-bar">
+      <a class="brand" href="#top"><img src="./assets/logo.svg" width="42" height="42" alt="">LessonDesk</a>
+      <nav aria-label="主导航" id="nav">
+        <a href="#features">产品功能</a>
+        <a href="#demo">互动演示</a>
+        <a href="#faq">常见问题</a>
+      </nav>
+      <a class="btn solid top-action" href="#download"><svg class="icon" aria-hidden="true"><use href="./assets/symbols.svg#download"/></svg>下载</a>
+      <button type="button" class="toggle" aria-label="导航菜单" aria-expanded="false" aria-controls="nav" hidden>
+        <svg class="icon" aria-hidden="true"><use href="./assets/symbols.svg#menu"/></svg>
+      </button>
+    </div>
+  </header>
+  <main id="main">
+    <section class="wrap hero" aria-labelledby="headline">
+      <div class="intro">
+        <p class="eyebrow">独立语言教师的本地教学工作台</p>
+        <h1 id="headline">从备课到上课，<br><span>一张课桌<svg viewBox="0 0 260 22" preserveAspectRatio="none" aria-hidden="true"><path d="M4 13Q74 -1 172 3T255 12Q141 3 12 20Q-3 21 4 13Z"/><path d="M73 19Q174 5 243 15Q197 12 73 21Z"/></svg></span>就够了。</h1>
+        <p class="lead">用 LessonDesk 整理课件，记录学生进度。<br>资料保存在你的 Mac 上，离线也能授课。</p>
+        <div class="actions">
+          <a class="btn solid" href="#download"><svg class="icon" aria-hidden="true"><use href="./assets/symbols.svg#mac"/></svg><span id="hero-label">Mac 版下载</span></a>
+          <a class="btn outline" href="#demo"><svg class="icon" aria-hidden="true"><use href="./assets/symbols.svg#play"/></svg>体验示例课</a>
+        </div>
+        <p class="platform" id="platform">macOS · Apple 芯片专用</p>
+      </div>
+      <img class="art" src="./assets/desk.webp" width="1536" height="1024" fetchpriority="high" alt="课桌上摊开了笔记本，电脑里排着图文课件，一只橘猫正趴在旁边打盹。">
+    </section>
+    <section id="features" class="wrap features" aria-label="产品功能">
+      <article>
+        <svg class="icon" aria-hidden="true"><use href="./assets/symbols.svg#folder"/></svg>
+        <h2>课件集中管理</h2>
+        <p>按主题、水平或格式找课件，<br>同一份材料可以反复用。</p>
+      </article>
+      <article>
+        <svg class="icon" aria-hidden="true"><use href="./assets/symbols.svg#screen"/></svg>
+        <h2>独立课堂窗口</h2>
+        <p>课堂里随时切换课件，<br>备课笔记只留给自己看。</p>
+      </article>
+      <article>
+        <svg class="icon" aria-hidden="true"><use href="./assets/symbols.svg#journal"/></svg>
+        <h2>学生进度记录</h2>
+        <p>为每位学生安排课件，<br>记下课堂反馈，下次接着教。</p>
+      </article>
+      <article>
+        <svg class="icon" aria-hidden="true"><use href="./assets/symbols.svg#shield"/></svg>
+        <h2>资料本地保存</h2>
+        <p>课件和记录都存在本机，<br>支持加密备份和导出。</p>
+      </article>
+    </section>
+
+    <section class="tour" id="demo" aria-labelledby="tour-title">
+      <div class="wrap">
+        <h2 id="tour-title" class="section-title">试着上一节中文课</h2>
+        <p class="subtitle">带小禾去茶馆点单，从选课件到记进度。</p>
+        <noscript><p>开启 JavaScript 就可以在本页操作示例课。桌面版下载信息见<a href="#download">下载区</a>。</p></noscript>
+        <div id="lesson" hidden>
+          <div class="steps" role="group" aria-label="选择教学环节">
+            <button type="button" data-step="0" aria-pressed="true"><span>01</span> 备课</button>
+            <button type="button" data-step="1" aria-pressed="false"><span>02</span> 上课</button>
+            <button type="button" data-step="2" aria-pressed="false"><span>03</span> 课后</button>
+          </div>
+          <div class="window">
+            <div class="window-bar"><i aria-hidden="true"></i><span id="caption">LessonDesk · 课件库</span>
+              <button type="button" id="restart" aria-label="重置示例课" title="重置示例课"><svg class="icon" aria-hidden="true"><use href="./assets/symbols.svg#reset"/></svg></button>
+            </div>
+            <div class="stage">
+              <section id="prepare" aria-labelledby="lesson-title">
+                <h3 id="lesson-title">在茶馆点单</h3>
+                <p class="hint">小禾的第 4 课 · 3 份课件</p>
+                <div class="materials">
+                  <button type="button" data-open="0">
+                    <span class="cover mint"><img src="./assets/tea.svg" alt="" width="180" height="124"></span>
+                    <span class="card-title">你想喝什么？<small>PPTX</small></span>
+                  </button>
+                  <button type="button" data-open="1">
+                    <span class="cover cream"><img src="./assets/menu.svg" alt="" width="180" height="124"></span>
+                    <span class="card-title">茶馆菜单<small>PDF</small></span>
+                  </button>
+                  <button type="button" data-open="2">
+                    <span class="cover peach"><img src="./assets/talk.svg" alt="" width="180" height="124"></span>
+                    <span class="card-title">量词小练习<small>HTML</small></span>
+                  </button>
+                </div>
+              </section>
+              <section id="teach" aria-label="独立课堂演示" hidden>
+                <div class="materials-nav" role="group" aria-label="切换课堂课件">
+                  <button type="button" data-page="0">点单对话</button>
+                  <button type="button" data-page="1">茶馆菜单</button>
+                  <button type="button" data-page="2">量词练习</button>
+                </div>
+                <div class="slide mint">
+                  <img src="./assets/tea.svg" alt="" width="180" height="124">
+                  <div><p>你想喝什么？</p><p>我想喝一杯绿茶。</p></div>
+                </div>
+                <div class="slide cream" hidden>
+                  <img src="./assets/menu.svg" alt="" width="180" height="124">
+                  <div><p>绿茶　 12 元 / 杯</p><p>红茶　 15 元 / 杯</p><p>点心　 18 元 / 份</p></div>
+                </div>
+                <div class="slide peach quiz" hidden>
+                  <p>我想喝一<span id="blank">___</span>绿茶。</p>
+                  <div role="group" aria-label="选择合适的量词">
+                    <button type="button">本</button><button type="button">杯</button><button type="button">张</button>
+                  </div>
+                  <div id="feedback" role="status">选一个量词，补全句子。</div>
+                </div>
+              </section>
+              <section id="review" aria-label="课后记录演示" hidden>
+                <div class="student"><span aria-hidden="true">小</span><div><h3>小禾</h3><p class="hint">HSK 1 · 示例学生</p></div></div>
+                <div class="progress"><span>课程进度</span><span id="count">已完成 3 / 8 节</span></div>
+                <progress id="progress" max="8" value="3" aria-label="课程进度"></progress>
+                <h4>第 4 课 · 在茶馆点单</h4>
+                <p class="hint" id="note">课堂备注　下次用菜单练习问价格。</p>
+                <p class="next-lesson" id="next-lesson" role="status">标记完成后，看看下一节课的安排。</p>
+              </section>
+            </div>
+            <div class="window-foot">
+              <span id="tip">可以从任意一份课件开始。</span>
+              <button type="button" class="btn solid" id="forward"><span>进入课堂</span><svg class="icon" aria-hidden="true"><use href="./assets/symbols.svg#next"/></svg></button>
+            </div>
+          </div>
+          <p class="example">网页演示使用虚构资料，操作仅在本页生效。</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" class="wrap faq" aria-labelledby="faq-title">
+      <h2 id="faq-title" class="section-title">常见问题</h2>
+      <div class="questions">
+        <details><summary>哪些电脑可以使用 LessonDesk？</summary>
+          <p>首版面向搭载 Apple 芯片的 Mac。点开苹果菜单中的「关于本机」，可以查看芯片型号。目前还没有适用于 Intel Mac 和 Windows 的安装包。</p>
+        </details>
+        <details><summary>可以直接用我现有的课件吗？</summary>
+          <p>可以导入 PDF、PPTX 和单文件 HTML。PPTX 按静态页面展示，暂不播放动画和内嵌媒体。HTML 支持部分离线交互，依赖外部网站或文件的内容可能无法运行。</p>
+        </details>
+        <details><summary>线上授课时，学生会看到课堂备注吗？</summary>
+          <p>在视频会议软件里只共享「LessonDesk · 课堂」窗口即可。学生档案和课堂备注留在管理窗口。课堂里的标签标题和正在展示的内容会被共享，课前记得检查一下。</p>
+        </details>
+        <details><summary>需要注册账号或一直联网吗？</summary>
+          <p>管理课件、播放本地资料和记录进度都不需要注册或联网。使用网页和图片搜索时才需要访问对应的网站。下载软件也需要网络。</p>
+        </details>
+        <details><summary>换电脑时，课件和学生记录怎么带走？</summary>
+          <p>在「设置与版本」中创建加密备份，把完整的备份文件夹带到新电脑，再用原密码恢复。请单独保管好密码。也可以导出未加密的资料，妥善保存原件和记录。</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="wrap download" id="download" aria-labelledby="download-title">
+      <img src="./assets/logo.svg" width="72" height="72" alt="">
+      <div>
+        <h2 id="download-title">下载 LessonDesk</h2>
+        <p>macOS · 适用于搭载 Apple 芯片的 Mac</p>
+        <p id="release-state" role="status">请前往 GitHub Releases 查看安装包发布情况。</p>
+      </div>
+      <div class="download-links">
+        <a id="installer" class="btn solid" hidden><svg class="icon" aria-hidden="true"><use href="./assets/symbols.svg#download"/></svg>下载 Mac 版</a>
+        <a id="releases" href="https://github.com/HelloMonikal/lessondesk-site/releases" target="_blank" rel="noopener noreferrer">查看 GitHub Releases <svg class="icon" aria-hidden="true"><use href="./assets/symbols.svg#out"/></svg></a>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap">
+    <a href="#top" class="brand"><img src="./assets/logo.svg" width="28" height="28" alt="">LessonDesk</a>
+    <span>© 2026 LessonDesk</span>
+    <a href="#top" class="back">回到顶部 <svg class="icon" aria-hidden="true"><use href="./assets/symbols.svg#up"/></svg></a>
+  </footer>
+</body>
+</html>

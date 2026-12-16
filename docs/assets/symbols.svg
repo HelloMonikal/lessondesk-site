@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" fill="none">
+  <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></symbol>
+  <symbol id="play" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.3"/><path d="M10 8.5v7l5.7-3.5z" fill="currentColor" stroke-width="1.2"/></symbol>
+  <symbol id="up" viewBox="0 0 24 24"><path d="M12 21V3M5 10l7-7 7 7"/></symbol>
+  <symbol id="next" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+  <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 18 6M6 6h12v12"/></symbol>
+  <symbol id="reset" viewBox="0 0 24 24"><path d="M3 4v6h6M3.6 9A9 9 0 1 1 4 16"/></symbol>
+  <symbol id="menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+  <symbol id="mac" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M17.1 1c.2 1.4-.5 2.9-1.4 3.9-1 1.1-2.3 1.8-3.7 1.7-.1-1.4.5-2.8 1.5-3.8A5.6 5.6 0 0 1 17.1 1Zm3.7 7.6a5.1 5.1 0 0 0 .9 9.1c-.9 2.5-2.9 5.6-4.8 5.3-1.4-.1-2-1-4-1-1.8 0-2.7.9-4 .9-2 .1-4.3-3.5-5.3-6.6-1.7-5.1.1-9.5 4-9.8 2.2-.3 3.5 1.1 5.1 1.1 1.5 0 3-1.4 5-1.2a4.8 4.8 0 0 1 3.1 2.2Z"/></symbol>
+  <symbol id="folder" viewBox="0 0 64 64">
+    <path fill="#efd390" d="M9 46V17q0-4 4-4h12l6 6h21q4 0 4 4v23z"/>
+    <path fill="#fffdf6" d="m17 40-1-18 32-4 1 15z"/><path d="m24 26 15-2"/>
+    <path fill="#fad27e" d="M7 30q0-3 3-3h45q3 0 2.5 3l-3 19q-.4 3-4 3h-37q-3 0-3.5-3z"/>
+    <path d="M17 35h11"/>
+  </symbol>
+  <symbol id="screen" viewBox="0 0 64 64">
+    <rect x="8" y="11" width="48" height="34" rx="4" fill="#a8cdb2"/>
+    <path d="M9 20h46m-41-4.5h.1m4 0h.1m4 0h.1M32 45v9m-10 0h20"/>
+    <path fill="#fffdf4" d="m28 26 10 6.5L28 39z"/>
+  </symbol>
+  <symbol id="journal" viewBox="0 0 64 64">
+    <rect x="11" y="10" width="35" height="45" rx="4" fill="#f5b099"/><path fill="#fff8e9" d="M20 10v45h22q4 0 4-4V14q0-4-4-4z"/>
+    <path d="M26 21h13m-13 7h8m-8 7h5"/>
+    <path d="M33 48l2-9 17-21q1.5-2 4 0l2 1.5q2 1.5 0 4L41 44z" fill="#f5ad88"/><path d="m35 39 6 5m8-22 6 5"/>
+  </symbol>
+  <symbol id="shield" viewBox="0 0 64 64">
+    <path fill="#b2cedb" d="M32 7c7 5 14 7 21 9 0 22-3 32-21 41C14 48 11 38 11 16c7-2 14-4 21-9Z"/>
+    <rect x="23" y="28" width="18" height="14" rx="3" fill="#fffdf4"/><path d="M27 28v-4a5 5 0 1 1 10 0v4m-5 6v3"/>
+  </symbol>
+</svg>
