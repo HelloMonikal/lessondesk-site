@@ -130,11 +130,15 @@ details p { padding: 0 38px 24px 0; color: var(--body); line-height: 1.85; }
 .download h2 { font-size: clamp(25px,2.5vw,35px); line-height: 1.3; margin-bottom: 8px; letter-spacing: -.025em; }
 .download p { color: var(--body); }
 #release-state { margin-top: 6px; font-size: 14px; }
-.download-links { margin-left: auto; display: grid; justify-items: center; gap: 10px; }
-#releases { gap: 6px; font-size: 14px; color: var(--dark); white-space: nowrap; }
+.download-links { margin-left: auto; display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+.download-links .btn { padding: 16px 20px; text-align: left; }
+.download-links small { display: block; margin-top: 6px; font-size: 13px; font-weight: 400; color: #e0f1e7; }
+#releases { margin-top: 7px; gap: 6px; font-size: 14px; color: var(--dark); white-space: nowrap; }
 #releases:hover { text-decoration: underline; text-underline-offset: 4px; }
-#installer[hidden] + #releases { background: var(--green); color: white; padding: 14px 20px; font-size: 16px; border-radius: var(--radius); font-weight: 550; }
-#installer[hidden] + #releases:hover { background: var(--dark); text-decoration: none; }
+@media (max-width: 960px) {
+  .download-links { grid-template-columns: 1fr; gap: 10px; }
+  .download-links .btn { justify-content: flex-start; padding: 13px 24px; }
+}
 footer { gap: 24px; padding: 45px 0; font-size: 14px; color: var(--muted); }
 footer .brand { font-size: 18px; color: var(--ink); gap: 8px; letter-spacing: -.5px; }
 .back { margin-left: auto; gap: 6px; }
@@ -219,7 +223,9 @@ footer .brand { font-size: 18px; color: var(--ink); gap: 8px; letter-spacing: -.
   .download { text-align: center; flex-direction: column; padding: 32px 14px; gap: 16px; }
   .download img { display: block; }
   .download p { font-size: 14px; }
-  .download-links { margin: 4px auto 0; }
+  .download-links { margin: 4px auto 0; width: min(100%, 290px); }
+  .download-links .btn { padding-left: 15%; }
+  #releases { justify-content: center; }
   footer { justify-content: space-between; padding: 32px 0; font-size: 13px; }
   footer .brand { display: none; }
 }

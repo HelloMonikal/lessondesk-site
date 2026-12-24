@@ -123,27 +123,36 @@ async function checkDownloads() {
     });
     if (!response.ok) throw new Error("Releases unavailable");
     const releases = await response.json();
-    for (const release of releases) {
-      if (release.draft || !release.published_at) continue;
-      const dmg = release.assets.find(asset =>
-        asset.state === "uploaded" && asset.size > 0 &&
-        /^LessonDesk.*(arm64|apple[-_. ]?silicon|universal).*\.dmg$/i.test(asset.name) &&
-        asset.browser_download_url.startsWith(base)
-      );
-      if (!dmg) continue;
-      const version = (release.prerelease ? "预发布版 " : "") + release.tag_name;
-      const installer = find("#installer");
-      installer.href = dmg.browser_download_url;
-      installer.hidden = false;
-      find("#hero-label").textContent = "下载 Mac 版";
-      find("#platform").textContent = "macOS · Apple 芯片 · " + version;
-      state.textContent = version + " · DMG · " + (dmg.size / 1048576).toFixed(1) + " MB";
-      return;
+    // Keep both installers on the same version, even during a partial upload.
+    function versionKey(tag) {
+      const match = /^v(\d+)\.(\d+)\.(\d+)(?:-beta\.(\d+)(?:\.(\d+))?)?$/.exec(tag);
+      if (!match) return null;
+      const [, major, minor, patch, beta, build] = match;
+      return [+major, +minor, +patch, beta ? 0 : 1, +(beta || 0), +(build || 0)];
     }
-    find("#platform").textContent = "macOS · Apple 芯片 · 安装包准备中";
-    state.textContent = "安装包准备中，发布后可在这里直接下载。";
+    let best = versionKey("v" + state.dataset.version);
+    for (const release of releases) {
+      const tag = release.tag_name;
+      const key = versionKey(tag);
+      if (!key || release.draft !== false || !release.published_at ||
+          release.prerelease !== tag.includes("-beta.") || !Array.isArray(release.assets)) continue;
+      if (!(key.map((n, i) => n - best[i]).find(n => n !== 0) > 0)) continue;
+      function packageUrl(suffix) {
+        const name = "LessonDesk-" + tag.slice(1) + "-" + suffix;
+        const url = base + tag + "/" + name;
+        return release.assets.some(asset => asset.name === name &&
+          asset.state === "uploaded" && asset.size > 0 && asset.browser_download_url === url) ? url : null;
+      }
+      const mac = packageUrl("arm64.dmg");
+      const windows = packageUrl("x64.exe");
+      if (!mac || !windows) continue;
+      find("#installer").href = mac;
+      find("#installer-win").href = windows;
+      state.textContent = (release.prerelease ? "内测版" : "正式版") + " · " + tag;
+      best = key;
+    }
   } catch {
-    state.textContent = "暂时无法查询版本，请到 GitHub Releases 查看。";
+    // The static release links also work without JavaScript or GitHub API access.
   } finally {
     clearTimeout(timer);
   }

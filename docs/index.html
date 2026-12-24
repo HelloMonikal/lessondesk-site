@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#faf9f3">
   <meta name="referrer" content="no-referrer">
   <title>LessonDesk · 独立语言教师的本地教学工作台</title>
-  <meta name="description" content="用 LessonDesk 在 Mac 上整理 PDF、PPTX 和互动 HTML 课件，单独共享课堂窗口，记录每位学生的学习进度。体验一节中文示例课。">
+  <meta name="description" content="用自在课堂 LessonDesk 在 Mac 或 Windows 电脑上整理 PDF、PPTX 和互动 HTML 课件，切换课件并记录学生进度。支持 Apple 芯片 Mac 和 Windows x64。">
   <meta property="og:title" content="LessonDesk · 从备课到上课，一张课桌就够了">
   <meta property="og:description" content="独立语言教师的本地教学工作台。管理课件、独立窗口授课、记录学生进度。">
   <meta property="og:type" content="website">
@@ -36,12 +36,12 @@
       <div class="intro">
         <p class="eyebrow">独立语言教师的本地教学工作台</p>
         <h1 id="headline">从备课到上课，<br><span>一张课桌<svg viewBox="0 0 260 22" preserveAspectRatio="none" aria-hidden="true"><path d="M4 13Q74 -1 172 3T255 12Q141 3 12 20Q-3 21 4 13Z"/><path d="M73 19Q174 5 243 15Q197 12 73 21Z"/></svg></span>就够了。</h1>
-        <p class="lead">用 LessonDesk 整理课件，记录学生进度。<br>资料保存在你的 Mac 上，离线也能授课。</p>
+        <p class="lead">用 LessonDesk 整理课件，记录学生进度。<br>资料保存在你的电脑上，离线也能授课。</p>
         <div class="actions">
-          <a class="btn solid" href="#download"><svg class="icon" aria-hidden="true"><use href="./assets/symbols.svg#mac"/></svg><span id="hero-label">Mac 版下载</span></a>
+          <a class="btn solid" href="#download"><svg class="icon" aria-hidden="true"><use href="./assets/symbols.svg#download"/></svg>下载内测版</a>
           <a class="btn outline" href="#demo"><svg class="icon" aria-hidden="true"><use href="./assets/symbols.svg#play"/></svg>体验示例课</a>
         </div>
-        <p class="platform" id="platform">macOS · Apple 芯片专用</p>
+        <p class="platform">Mac（Apple 芯片） · Windows x64</p>
       </div>
       <img class="art" src="./assets/desk.webp" width="1536" height="1024" fetchpriority="high" alt="课桌上摊开了笔记本，电脑里排着图文课件，一只橘猫正趴在旁边打盹。">
     </section>
@@ -147,7 +147,7 @@
       <h2 id="faq-title" class="section-title">常见问题</h2>
       <div class="questions">
         <details><summary>哪些电脑可以使用 LessonDesk？</summary>
-          <p>首版面向搭载 Apple 芯片的 Mac。点开苹果菜单中的「关于本机」，可以查看芯片型号。目前还没有适用于 Intel Mac 和 Windows 的安装包。</p>
+          <p>支持搭载 Apple 芯片的 Mac 和 Windows x64 电脑。Mac 请在苹果菜单的「关于本机」中查看芯片，Intel Mac 暂不支持。Windows 请在「设置 → 系统 → 关于」中查看系统类型。</p>
         </details>
         <details><summary>可以直接用我现有的课件吗？</summary>
           <p>可以导入 PDF、PPTX 和单文件 HTML。PPTX 按静态页面展示，暂不播放动画和内嵌媒体。HTML 支持部分离线交互，依赖外部网站或文件的内容可能无法运行。</p>
@@ -167,13 +167,13 @@
     <section class="wrap download" id="download" aria-labelledby="download-title">
       <img src="./assets/logo.svg" width="72" height="72" alt="">
       <div>
-        <h2 id="download-title">下载 LessonDesk</h2>
-        <p>macOS · 适用于搭载 Apple 芯片的 Mac</p>
-        <p id="release-state" role="status">请前往 GitHub Releases 查看安装包发布情况。</p>
+        <h2 id="download-title">下载自在课堂</h2>
+        <p id="release-state" role="status" data-version="1.0.0-beta.1.4">内测版 · v1.0.0-beta.1.4</p>
+        <a id="releases" href="https://github.com/HelloMonikal/lessondesk-site/releases" target="_blank" rel="noopener noreferrer">更新说明与文件校验 <svg class="icon" aria-hidden="true"><use href="./assets/symbols.svg#out"/></svg></a>
       </div>
       <div class="download-links">
-        <a id="installer" class="btn solid" hidden><svg class="icon" aria-hidden="true"><use href="./assets/symbols.svg#download"/></svg>下载 Mac 版</a>
-        <a id="releases" href="https://github.com/HelloMonikal/lessondesk-site/releases" target="_blank" rel="noopener noreferrer">查看 GitHub Releases <svg class="icon" aria-hidden="true"><use href="./assets/symbols.svg#out"/></svg></a>
+        <a id="installer" class="btn solid" href="https://github.com/HelloMonikal/lessondesk-site/releases/download/v1.0.0-beta.1.4/LessonDesk-1.0.0-beta.1.4-arm64.dmg"><svg class="icon" aria-hidden="true"><use href="./assets/symbols.svg#download"/></svg><span>下载 Mac 版<small>Apple 芯片 · DMG</small></span></a>
+        <a id="installer-win" class="btn solid" href="https://github.com/HelloMonikal/lessondesk-site/releases/download/v1.0.0-beta.1.4/LessonDesk-1.0.0-beta.1.4-x64.exe"><svg class="icon" aria-hidden="true"><use href="./assets/symbols.svg#download"/></svg><span>下载 Windows 版<small>x64 · EXE</small></span></a>
       </div>
     </section>
   </main>

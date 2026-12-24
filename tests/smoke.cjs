@@ -17,6 +17,16 @@ async function run(browser) {
   const errors = [];
   page.setDefaultTimeout(3500);
   page.on("pageerror", error => errors.push(error.message));
+  const fallback = "1.0.0-beta.1.4";
+  const installer = (v, suffix) => releases + "/download/v" + v + "/LessonDesk-" + v + "-" + suffix;
+  async function verifyLinks(target, v = fallback) {
+    for (const [id, suffix] of [["#installer","arm64.dmg"],["#installer-win","x64.exe"]]) {
+      const link = target.locator(id);
+      assert(await link.isVisible());
+      assert.equal(await link.getAttribute("href"), installer(v, suffix));
+    }
+    assert((await target.locator("#release-state").innerText()).endsWith("v" + v));
+  }
   let data = [];
   await page.route("**/*", route => {
     const url = route.request().url();
@@ -38,8 +48,8 @@ async function run(browser) {
   for (const [width, height] of [[1440,900],[1024,768],[768,1024],[390,844],[320,640]]) {
     await page.setViewportSize({ width, height });
     await page.goto(site);
-    await page.getByText(/安装包准备中，发布后/).waitFor();
-    assert.equal(await $("#installer").isVisible(), false);
+    await verifyLinks(page);
+    await shot($("#download"), "download-" + width);
     assert.equal(await $("#releases").getAttribute("href"), releases);
     assert.deepEqual(await page.evaluate(() => [...document.querySelectorAll('a[href^="#"]')].filter(a => !document.querySelector(a.hash)).map(a => a.hash)), []);
     assert(await page.evaluate(() => [...document.images].every(i => i.complete && i.naturalWidth > 0)));
@@ -90,31 +100,41 @@ async function run(browser) {
     console.log(width + "x" + height, "navigation / lesson / FAQ / layout OK");
   }
 
-  const name = "LessonDesk-1.0.0-alpha.6-arm64.dmg";
-  const asset = { name, size: 100000000, state: "uploaded", browser_download_url: releases + "/download/v1/" + name };
-  const release = { published_at: "2026-12-15", tag_name: "v1", draft: false, prerelease: true, assets: [asset] };
-  data = [{ ...release, draft: true },{ ...release, assets: [
-    { ...asset, name: "LessonDesk-x64.dmg" },
-    { ...asset, name: "LessonDesk-arm64.dmg.sha256" },
-    { ...asset, browser_download_url: "https://example.com/app" },
-    { ...asset, size: 0 },
-  ]}];
+  function release(v) {
+    const assets = ["arm64.dmg", "x64.exe"].map(suffix => ({
+      name: "LessonDesk-" + v + "-" + suffix,
+      size: 100000000, state: "uploaded", browser_download_url: installer(v, suffix)
+    }));
+    return { published_at: "2026-12-24", tag_name: "v" + v, draft: false, prerelease: v.includes("-beta"), assets };
+  }
+  const next = release("1.0.0-beta.1.10");
+  const [mac, win] = next.assets;
+  data = [
+    { ...next, draft: true }, { ...next, assets: [mac] }, { ...next, assets: [win] },
+    { ...next, assets: [mac, { ...win, browser_download_url: "https://example.com/app" }] },
+    { ...next, assets: [mac, { ...win, size: 0 }] },
+    { ...next, assets: [{ ...mac, name: "LessonDesk-x64.dmg" }, win] },
+    release("1.0.0-beta.1.3")
+  ];
   await page.goto(site);
-  await page.getByText(/安装包准备中，发布后/).waitFor();
-  assert(await $("#installer").isHidden());
-  data = [release];
+  await page.waitForLoadState("networkidle");
+  await verifyLinks(page);
+  data = [next, release("1.0.0-beta.1.9")];
   await page.goto(site);
-  await $("#installer").waitFor();
-  assert.equal(await $("#installer").getAttribute("href"), asset.browser_download_url);
-  assert.match(await $("#release-state").innerText(), /预发布版 v1/);
+  await page.getByText("内测版 · v1.0.0-beta.1.10").waitFor();
+  await verifyLinks(page, "1.0.0-beta.1.10");
+  data.push(release("1.0.0"));
+  await page.goto(site);
+  await page.getByText("正式版 · v1.0.0").waitFor();
+  await verifyLinks(page, "1.0.0");
   for (const mode of ["network","limit","timeout"]) {
     data = mode;
     await page.goto(site);
-    await page.getByText(/暂时无法查询/).waitFor({ timeout: 7500 });
-    assert(await $("#installer").isHidden());
+    await page.waitForLoadState("networkidle", {timeout: 8500});
+    await verifyLinks(page);
     assert(await $("#releases").isVisible());
   }
-  console.log("Release filtering / DMG / offline / rate limit / timeout OK");
+  console.log("Release filtering / version order / DMG + EXE / offline / rate limit / timeout OK");
   const plain = await browser.newPage({ javaScriptEnabled: false, viewport: {width: 390, height: 844} });
   await plain.route("**/*", route => {
     const url = route.request().url();
@@ -123,6 +143,7 @@ async function run(browser) {
     return file.startsWith(root + path.sep) ? route.fulfill({ path: file }) : route.abort();
   });
   await plain.goto(site);
+  await verifyLinks(plain);
   assert(await plain.locator("#nav").isVisible());
   assert(await plain.locator("#lesson").isHidden());
   assert.equal(await plain.locator("#releases").getAttribute("href"), releases);
