@@ -14,6 +14,8 @@ GitHub Pages 从 `main` 的 `/docs` 发布。页面使用相对路径，无需�
 
 发布后同步维护 `docs/index.html` 中的两个直链及 `release-state` 的版本号和显示文案，供版本查询失败或禁用 JavaScript 时使用。更新 `tests/smoke.cjs` 的基准版本和模拟版本后重新验证。
 
+下载区还提供夸克网盘的备用链接（`#backup-mac` / `#backup-win`，目前指向 1.0.0-beta.1.4 的分享）。每次发新版本要同步替换这两个链接（和它们的分享文案）。
+
 ## 本地检查
 
 在已安装 Node.js、Playwright 和 Google Chrome 的环境里运行 `node tests/smoke.cjs`。测试使用临时浏览器会话和模拟请求，不上传文件。通过环境变量 `LESSONDESK_SCREENSHOTS` 指定截图输出目录。

@@ -26,6 +26,13 @@ async function run(browser) {
       assert.equal(await link.getAttribute("href"), installer(v, suffix));
     }
     assert((await target.locator("#release-state").innerText()).endsWith("v" + v));
+    for (const [id, href] of [
+      ["#backup-mac", "https://pan.quark.cn/s/dd4a3288e5ff"],
+      ["#backup-win", "https://pan.quark.cn/s/0dc51b395c92"],
+    ]) {
+      assert(await target.locator(id).isVisible());
+      assert.equal(await target.locator(id).getAttribute("href"), href);
+    }
   }
   let data = [];
   await page.route("**/*", route => {

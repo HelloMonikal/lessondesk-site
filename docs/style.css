@@ -135,6 +135,8 @@ details p { padding: 0 38px 24px 0; color: var(--body); line-height: 1.85; }
 .download-links small { display: block; margin-top: 6px; font-size: 13px; font-weight: 400; color: #e0f1e7; }
 #releases { margin-top: 7px; gap: 6px; font-size: 14px; color: var(--dark); white-space: nowrap; }
 #releases:hover { text-decoration: underline; text-underline-offset: 4px; }
+.download-backup { margin-top: 8px; font-size: 13px; color: var(--muted); }
+.download-backup a { color: var(--dark); text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
 @media (max-width: 960px) {
   .download-links { grid-template-columns: 1fr; gap: 10px; }
   .download-links .btn { justify-content: flex-start; padding: 13px 24px; }
