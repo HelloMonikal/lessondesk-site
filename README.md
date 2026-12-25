@@ -10,7 +10,7 @@
 
 GitHub Pages 从 `main` 的 `/docs` 发布。页面使用相对路径，无需构建。用静态 HTTP 服务打开 `docs/` 目录即可预览。互动示例课使用虚构学生和自制内容，刷新即重置。
 
-下载按钮是腾讯云 COS 的国内直链（桶 `lessondesk-1324441763`，地域广州），直接写在 `docs/index.html`：`https://lessondesk-1324441763.cos.ap-guangzhou.myqcloud.com/LessonDesk-<版本号>-<arm64.dmg|x64.exe>`。`release-state` 的 `data-version` 和显示文案同步改。页面不请求 GitHub API；GitHub Release 只作更新说明、文件校验和备用下载链接（`#releases`、`#github-backup`）。
+主下载按钮是腾讯云 COS 的直链（桶 `lessondesk-1324441763`，地域广州），直接写在 `docs/index.html`：`https://lessondesk-1324441763.cos.ap-guangzhou.myqcloud.com/LessonDesk-<版本号>-<arm64.dmg|x64.exe>`。`release-state` 的 `data-version` 和显示文案同步改。备用下载是夸克网盘的两个分享链接（`#backup-mac` / `#backup-win`），每次发新版要重新生成并更新。页面上不写云厂商或网盘的名字。GitHub Release 只用于「更新说明与文件校验」（`#releases`）。
 
 发新版：上传两个安装包到 COS → 改 `docs/index.html` 的两个主链接和 `release-state` → 改 `tests/smoke.cjs` 的 `fallback` → 在 lessondesk-site 建新的 GitHub Release（校验/备用）→ `node tests/smoke.cjs`。
 

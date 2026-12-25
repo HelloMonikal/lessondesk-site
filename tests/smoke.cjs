@@ -26,9 +26,13 @@ async function run(browser) {
       assert.equal(await link.getAttribute("href"), cos(suffix));
     }
     assert((await target.locator("#release-state").innerText()).endsWith("v" + fallback));
-    const github = target.locator("#github-backup");
-    assert(await github.isVisible());
-    assert.equal(await github.getAttribute("href"), releases);
+    for (const [id, href] of [
+      ["#backup-mac", "https://pan.quark.cn/s/dd4a3288e5ff"],
+      ["#backup-win", "https://pan.quark.cn/s/0dc51b395c92"],
+    ]) {
+      assert(await target.locator(id).isVisible());
+      assert.equal(await target.locator(id).getAttribute("href"), href);
+    }
   }
   await page.route("**/*", route => {
     const url = route.request().url();
