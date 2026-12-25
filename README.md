@@ -10,11 +10,9 @@
 
 GitHub Pages 从 `main` 的 `/docs` 发布。页面使用相对路径，无需构建。用静态 HTTP 服务打开 `docs/` 目录即可预览。互动示例课使用虚构学生和自制内容，刷新即重置。
 
-页面在本仓库最近 10 条公开发布记录中选择两个安装包均完整上传的最高版本。标签格式为 `v1.0.0-beta.1.4` 或 `v1.0.0`，Beta 需要标记为预发布。文件名为 `LessonDesk-<版本号>-arm64.dmg` 和 `LessonDesk-<版本号>-x64.exe`，文件名中的版本号不含 v。
+下载按钮是腾讯云 COS 的国内直链（桶 `lessondesk-1324441763`，地域广州），直接写在 `docs/index.html`：`https://lessondesk-1324441763.cos.ap-guangzhou.myqcloud.com/LessonDesk-<版本号>-<arm64.dmg|x64.exe>`。`release-state` 的 `data-version` 和显示文案同步改。页面不请求 GitHub API；GitHub Release 只作更新说明、文件校验和备用下载链接（`#releases`、`#github-backup`）。
 
-发布后同步维护 `docs/index.html` 中的两个直链及 `release-state` 的版本号和显示文案，供版本查询失败或禁用 JavaScript 时使用。更新 `tests/smoke.cjs` 的基准版本和模拟版本后重新验证。
-
-下载区还提供夸克网盘的备用链接（`#backup-mac` / `#backup-win`，目前指向 1.0.0-beta.1.4 的分享）。每次发新版本要同步替换这两个链接（和它们的分享文案）。
+发新版：上传两个安装包到 COS → 改 `docs/index.html` 的两个主链接和 `release-state` → 改 `tests/smoke.cjs` 的 `fallback` → 在 lessondesk-site 建新的 GitHub Release（校验/备用）→ `node tests/smoke.cjs`。
 
 ## 本地检查
 

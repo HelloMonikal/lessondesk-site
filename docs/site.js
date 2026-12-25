@@ -110,54 +110,5 @@ function setupLesson() {
   find("#lesson").hidden = false;
 }
 
-async function checkDownloads() {
-  const repo = "HelloMonikal/lessondesk-site";
-  const base = "https://github.com/" + repo + "/releases/download/";
-  const state = find("#release-state");
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), 6000);
-
-  try {
-    const response = await fetch("https://api.github.com/repos/" + repo + "/releases?per_page=10", {
-      signal: controller.signal, credentials: "omit", referrerPolicy: "no-referrer"
-    });
-    if (!response.ok) throw new Error("Releases unavailable");
-    const releases = await response.json();
-    // Keep both installers on the same version, even during a partial upload.
-    function versionKey(tag) {
-      const match = /^v(\d+)\.(\d+)\.(\d+)(?:-beta\.(\d+)(?:\.(\d+))?)?$/.exec(tag);
-      if (!match) return null;
-      const [, major, minor, patch, beta, build] = match;
-      return [+major, +minor, +patch, beta ? 0 : 1, +(beta || 0), +(build || 0)];
-    }
-    let best = versionKey("v" + state.dataset.version);
-    for (const release of releases) {
-      const tag = release.tag_name;
-      const key = versionKey(tag);
-      if (!key || release.draft !== false || !release.published_at ||
-          release.prerelease !== tag.includes("-beta.") || !Array.isArray(release.assets)) continue;
-      if (!(key.map((n, i) => n - best[i]).find(n => n !== 0) > 0)) continue;
-      function packageUrl(suffix) {
-        const name = "LessonDesk-" + tag.slice(1) + "-" + suffix;
-        const url = base + tag + "/" + name;
-        return release.assets.some(asset => asset.name === name &&
-          asset.state === "uploaded" && asset.size > 0 && asset.browser_download_url === url) ? url : null;
-      }
-      const mac = packageUrl("arm64.dmg");
-      const windows = packageUrl("x64.exe");
-      if (!mac || !windows) continue;
-      find("#installer").href = mac;
-      find("#installer-win").href = windows;
-      state.textContent = (release.prerelease ? "内测版" : "正式版") + " · " + tag;
-      best = key;
-    }
-  } catch {
-    // The static release links also work without JavaScript or GitHub API access.
-  } finally {
-    clearTimeout(timer);
-  }
-}
-
 setupNavigation();
 setupLesson();
-checkDownloads();
