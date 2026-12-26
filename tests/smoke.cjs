@@ -18,7 +18,7 @@ async function run(browser) {
   page.setDefaultTimeout(3500);
   page.on("pageerror", error => errors.push(error.message));
   const fallback = "1.0.0-beta.1.4";
-  const primary = suffix => "https://pub-763fd954058a4e7e9fdcd6b749618772.r2.dev/LessonDesk-" + fallback + "-" + suffix;
+  const primary = suffix => "https://dl.zzclass.cc/LessonDesk-" + fallback + "-" + suffix;
   async function verifyLinks(target) {
     for (const [id, suffix] of [["#installer","arm64.dmg"],["#installer-win","x64.exe"]]) {
       const link = target.locator(id);
