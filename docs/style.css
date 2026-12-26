@@ -137,6 +137,20 @@ details p { padding: 0 38px 24px 0; color: var(--body); line-height: 1.85; }
 #releases:hover { text-decoration: underline; text-underline-offset: 4px; }
 .download-backup { margin-top: 8px; font-size: 13px; color: var(--muted); }
 .download-backup a { color: var(--dark); text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
+
+.guide-banner { display: flex; align-items: center; gap: 16px; margin-top: 16px; padding: 18px 24px; background: #fff1c7; border: 1.5px solid #e2b64c; border-radius: 18px; color: var(--dark); }
+.guide-banner:hover { background: #ffe9a8; transform: translateY(-2px); box-shadow: 0 5px 12px #11342715; }
+.guide-tag { flex: none; padding: 6px 12px; border-radius: 999px; background: var(--green); color: #fff; font-size: 13px; font-weight: 700; letter-spacing: .04em; }
+.guide-copy { display: flex; flex-direction: column; min-width: 0; }
+.guide-copy strong { font-size: 19px; letter-spacing: -.01em; }
+.guide-copy small { margin-top: 2px; font-size: 13px; color: #5d6a4c; }
+.guide-arrow { margin-left: auto; flex: none; display: inline-flex; align-items: center; gap: 4px; font-weight: 700; font-size: 15px; }
+@media (max-width: 760px) {
+  .guide-banner { flex-wrap: wrap; gap: 10px; padding: 14px 16px; }
+  .guide-arrow { margin-left: 0; }
+  .guide-copy strong { font-size: 16px; }
+  .guide-copy small { font-size: 12px; }
+}
 @media (max-width: 960px) {
   .download-links { grid-template-columns: 1fr; gap: 10px; }
   .download-links .btn { justify-content: flex-start; padding: 13px 24px; }

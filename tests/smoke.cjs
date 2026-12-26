@@ -33,6 +33,9 @@ async function run(browser) {
       assert(await target.locator(id).isVisible());
       assert.equal(await target.locator(id).getAttribute("href"), href);
     }
+    const guide = target.locator("#install-guide");
+    assert(await guide.isVisible());
+    assert.equal(await guide.getAttribute("href"), "https://my.feishu.cn/wiki/LdEMwWwzLiNNWrkoynDcSdiB6Hd");
   }
   await page.route("**/*", route => {
     const url = route.request().url();
