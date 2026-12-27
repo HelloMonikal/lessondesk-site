@@ -10,9 +10,9 @@
 
 GitHub Pages 从 `main` 的 `/docs` 发布。页面使用相对路径，无需构建。用静态 HTTP 服务打开 `docs/` 目录即可预览。互动示例课使用虚构学生和自制内容，刷新即重置。
 
-主下载按钮是 Cloudflare R2 桶的自定义域名 `dl.zzclass.cc`，直接写在 `docs/index.html`：`https://dl.zzclass.cc/LessonDesk-<版本号>-<arm64.dmg|x64.exe>`。`release-state` 的 `data-version` 和显示文案同步改。备用下载是夸克网盘的两个分享链接（`#backup-mac` / `#backup-win`），每次发新版要重新生成并更新。页面上不写云厂商或网盘的名字。GitHub Release 只用于「更新说明与文件校验」（`#releases`）。下载区下方有《安装与首次打开说明》的飞书文档入口（`#install-guide`，指向 https://my.feishu.cn/wiki/LdEMwWwzLiNNWrkoynDcSdiB6Hd ）。
+主下载按钮是 Cloudflare R2 桶的自定义域名 `dl.zzclass.cc`，直接写在 `docs/index.html`：`https://dl.zzclass.cc/LessonDesk-<版本号>-<arm64.dmg|x64.exe>`。`release-state` 的 `data-version` 和显示文案同步改。不再有网盘备用链接。页面上不写云厂商的名字。GitHub Release 只用于「更新说明与文件校验」（`#releases`）。下载区下方有《安装与首次打开说明》的飞书文档入口（`#install-guide`，指向 https://my.feishu.cn/wiki/LdEMwWwzLiNNWrkoynDcSdiB6Hd ）。
 
-发新版：上传两个安装包到 R2 桶（dl.zzclass.cc）→ 改 `docs/index.html` 的两个主链接和 `release-state` → 改 `tests/smoke.cjs` 的 `fallback` → 在 lessondesk-site 建新的 GitHub Release（校验/备用）→ `node tests/smoke.cjs`。
+发新版：LessonDesk 仓库 push 版本 tag 后，`Build Installers` workflow 会自动构建、上传 R2、改本仓库的版本号/两个主链接/`tests/smoke.cjs` 的 `fallback`，并建 lessondesk-site 的 GitHub Release。手动改时可照同样的位置改，然后 `node tests/smoke.cjs`。
 
 ## 本地检查
 

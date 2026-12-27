@@ -26,13 +26,7 @@ async function run(browser) {
       assert.equal(await link.getAttribute("href"), primary(suffix));
     }
     assert((await target.locator("#release-state").innerText()).endsWith("v" + fallback));
-    for (const [id, href] of [
-      ["#backup-mac", "https://pan.quark.cn/s/dd4a3288e5ff"],
-      ["#backup-win", "https://pan.quark.cn/s/0dc51b395c92"],
-    ]) {
-      assert(await target.locator(id).isVisible());
-      assert.equal(await target.locator(id).getAttribute("href"), href);
-    }
+    assert.equal(await target.locator('a[href*="pan.quark.cn"]').count(), 0);
     const guide = target.locator("#install-guide");
     assert(await guide.isVisible());
     assert.equal(await guide.getAttribute("href"), "https://my.feishu.cn/wiki/LdEMwWwzLiNNWrkoynDcSdiB6Hd");
