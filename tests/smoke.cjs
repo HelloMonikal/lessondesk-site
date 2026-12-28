@@ -30,9 +30,12 @@ async function run(browser) {
     const guide = target.locator("#install-guide");
     assert(await guide.isVisible());
     assert.equal(await guide.getAttribute("href"), "https://my.feishu.cn/wiki/LdEMwWwzLiNNWrkoynDcSdiB6Hd");
+    assert.equal(await target.locator('script[data-cf-beacon]').count(), 1);
   }
   await page.route("**/*", route => {
     const url = route.request().url();
+    if (url === "https://static.cloudflareinsights.com/beacon.min.js")
+      return route.fulfill({ status: 200, contentType: "application/javascript", body: "" });
     if (url.startsWith(site)) {
       const name = url.slice(site.length) || "index.html";
       const file = path.resolve(root, name);
