@@ -38,10 +38,11 @@
         <h1 id="headline">从备课到上课，<br><span>一张课桌<svg viewBox="0 0 260 22" preserveAspectRatio="none" aria-hidden="true"><path d="M4 13Q74 -1 172 3T255 12Q141 3 12 20Q-3 21 4 13Z"/><path d="M73 19Q174 5 243 15Q197 12 73 21Z"/></svg></span>就够了。</h1>
         <p class="lead">用 LessonDesk 整理课件，记录学生进度。<br>资料保存在你的电脑上，离线也能授课。</p>
         <div class="actions">
-          <a class="btn solid" href="#download"><svg class="icon" aria-hidden="true"><use href="./assets/symbols.svg#download"/></svg>下载内测版</a>
+          <a class="btn solid" href="#download"><svg class="icon" aria-hidden="true"><use href="./assets/symbols.svg#download"/></svg>免费下载</a>
           <a class="btn outline" href="#demo"><svg class="icon" aria-hidden="true"><use href="./assets/symbols.svg#play"/></svg>体验示例课</a>
         </div>
         <p class="platform">Mac（Apple 芯片） · Windows x64</p>
+        <a class="plan-link" href="#plans">免费版不限学生人数 · 查看版本区别 ↓</a>
       </div>
       <img class="art" src="./assets/desk.webp" width="1536" height="1024" fetchpriority="high" alt="课桌上摊开了笔记本，电脑里排着图文课件，一只橘猫正趴在旁边打盹。">
     </section>
@@ -143,9 +144,34 @@
       </div>
     </section>
 
+    <section class="wrap plans" id="plans" aria-labelledby="plans-title">
+      <h2 class="section-title" id="plans-title">免费开始，按需升级</h2>
+      <p class="subtitle">两个版本都能在浏览器里授课，学生人数、课次和教学记录不限。</p>
+      <div class="plan-grid">
+        <article>
+          <h3>Free 免费版</h3>
+          <p class="plan-price"><strong>¥0</strong> 永久免费</p>
+          <p>可用 50 份个人课件和 5 本教材。3 份内置示例不占额度，归档后可腾出名额。</p>
+          <p>支持批量编辑、分类、归档和删除，也能备份、恢复和导出资料。</p>
+          <a class="btn solid" href="#download">免费下载</a>
+        </article>
+        <article>
+          <h3>Pro 专业版</h3>
+          <p class="plan-price"><strong>¥49</strong> 一次买断 V1</p>
+          <p>拥有免费版全部功能，课件和教材不限量。包含 V1 版本内的更新，无自动扣费。</p>
+          <p>可用 AI 智能导入和智能整理。需自备豆包 Agent 等第三方助手，账号和费用由对应服务商管理。</p>
+          <a class="btn outline" href="#activation">如何激活 Pro</a>
+        </article>
+      </div>
+    </section>
+
     <section id="faq" class="wrap faq" aria-labelledby="faq-title">
       <h2 id="faq-title" class="section-title">常见问题</h2>
       <div class="questions">
+        <details id="activation"><summary>如何激活 Pro？已有的内测码还能用吗？</summary>
+          <p>免费版无需激活。升级时，打开软件的「设置与版本」，复制机器码，发送到 <a href="mailto:zzclass_support@163.com">zzclass_support@163.com</a> 或微信 zzclass-support。收到激活码后，在同一页面粘贴并验证。</p>
+          <p>已有的限时授权可用到原到期日，买断授权继续有效。限时授权到期后，资料和课次都会保留。超出免费额度时，可在「设置与版本」中选择继续使用的课件和教材。</p>
+        </details>
         <details><summary>哪些电脑可以使用 LessonDesk？</summary>
           <p>支持搭载 Apple 芯片的 Mac 和 Windows x64 电脑。Mac 请在苹果菜单的「关于本机」中查看芯片，Intel Mac 暂不支持。Windows 请在「设置 → 系统 → 关于」中查看系统类型。</p>
         </details>

@@ -31,6 +31,10 @@ async function run(browser) {
     assert(await guide.isVisible());
     assert.equal(await guide.getAttribute("href"), "https://my.feishu.cn/wiki/LdEMwWwzLiNNWrkoynDcSdiB6Hd");
     assert.equal(await target.locator('script[data-cf-beacon]').count(), 1);
+    const plans = await target.locator("#plans").innerText();
+    assert.match(plans, /50 份个人课件和 5 本教材/);
+    assert.match(plans, /¥49\s*一次买断 V1/);
+    assert.doesNotMatch(plans, /月付|¥69|¥99/);
   }
   await page.route("**/*", route => {
     const url = route.request().url();
@@ -91,7 +95,11 @@ async function run(browser) {
     await $('[data-step="2"]').click();
     assert.match(await $("#count").innerText(), /3 \/ 8/);
     for (const item of await $("summary").all()) await item.click();
-    assert.equal(await $("details[open]").count(), 5);
+    assert.equal(await $("details[open]").count(), 6);
+    await $("#activation summary").click();
+    await $('a[href="#activation"]').click();
+    await $("#activation[open]").waitFor();
+    if ([1440,390].includes(width)) await shot($("#plans"), "plans-" + width);
     await $('.actions a[href="#download"]').click();
     assert(page.url().endsWith("#download"));
     await fits();

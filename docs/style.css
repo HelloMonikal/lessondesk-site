@@ -56,6 +56,18 @@ h1 svg { position: absolute; left: -1%; bottom: -.13em; width: 103%; height: .29
 .lead { max-width: min(93%, 25em); color: var(--body); font-size: clamp(16px,1.34vw,19px); line-height: 1.85; text-wrap: pretty; }
 .actions { gap: 16px; margin: 32px 0 13px; }
 .platform { font-size: 13px; color: var(--muted); letter-spacing: .03em; }
+.plan-link, .questions p a { color: var(--green); text-decoration: underline; text-underline-offset: 4px; }
+.plan-link { display: inline-block; margin-top: 8px; font-size: 14px; }
+.plans { text-align: center; padding: clamp(52px,6vw,88px) 0; border-bottom: 1px solid var(--line); }
+.plan-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,320px),1fr)); gap: 20px; text-align: left; max-width: 960px; margin: auto; }
+.plan-grid article { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; padding: clamp(22px,3vw,40px); border-radius: 20px; border: 1px solid var(--line); background: var(--white); }
+.plan-grid article:first-child { background: var(--soft); }
+.plan-grid h3 { font-size: 21px; }
+.plan-grid p { color: var(--body); }
+.plan-price strong { color: var(--dark); font-size: 36px; line-height: 1.2; margin-right: 6px; }
+.plan-grid .btn { margin-top: auto; min-height: 46px; font-size: 16px; }
+.plan-grid p:last-of-type { padding-bottom: 10px; }
+.questions p { overflow-wrap: anywhere; }
 .art { width: 104%; height: auto; max-width: none; }
 .features { display: grid; grid-template-columns: repeat(4,1fr); padding: 44px 0 57px; border-top: 1px solid var(--line); }
 .features article { text-align: center; position: relative; }
@@ -256,5 +268,6 @@ footer .brand { font-size: 18px; color: var(--ink); gap: 8px; letter-spacing: -.
 }
 @media (prefers-reduced-motion: reduce) {
   :root { scroll-behavior: auto; }
-  *, *:hover { transition: none !important; transform: none !important; }
+  * { transition: none !important; }
+  a:hover, button:hover { transform: none !important; }
 }

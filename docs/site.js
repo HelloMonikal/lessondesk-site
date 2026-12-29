@@ -111,4 +111,13 @@ function setupLesson() {
 }
 
 setupNavigation();
-setupLesson();
+const activation = find("#activation");
+if (activation) {
+  const revealActivation = () => {
+    if (location.hash === "#activation") activation.open = true;
+  };
+  revealActivation();
+  window.addEventListener("hashchange", revealActivation);
+  find('a[href="#activation"]').addEventListener("click", () => { activation.open = true; });
+}
+if (find("#lesson")) setupLesson();
