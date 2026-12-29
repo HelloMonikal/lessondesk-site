@@ -1,10 +1,10 @@
 # LessonDesk
 
-[产品主页](https://hellomonikal.github.io/lessondesk-site/) · [版本与下载](https://github.com/HelloMonikal/lessondesk-site/releases)
+[产品主页](https://zzclass.cc/) · [版本与下载](https://github.com/HelloMonikal/lessondesk-site/releases)
 
 自在课堂 LessonDesk 是独立语言教师的本地教学工作台。教师可以按主题整理课件，在浏览器里切换教材与互动练习，课后再为每位学生记下进度。支持 Apple 芯片 Mac 和 Windows x64。
 
-请在[官网下载区](https://hellomonikal.github.io/lessondesk-site/#download)选择 Mac 版 DMG 或 Windows 版 EXE。校验值见对应版本的 SHA256SUMS.txt。GitHub 自动生成的 Source code 压缩文件只含网站文件。
+请在[官网下载区](https://zzclass.cc/#download)选择 Mac 版 DMG 或 Windows 版 EXE。校验值见对应版本的 SHA256SUMS.txt。GitHub 自动生成的 Source code 压缩文件只含网站文件。
 
 ## 网站维护
 
@@ -17,3 +17,14 @@ GitHub Pages 从 `main` 的 `/docs` 发布。页面使用相对路径，无需�
 ## 本地检查
 
 在已安装 Node.js、Playwright 和 Google Chrome 的环境里运行 `node tests/smoke.cjs`。测试使用临时浏览器会话和模拟请求，不上传文件。通过环境变量 `LESSONDESK_SCREENSHOTS` 指定截图输出目录。
+
+## 教学资源中心
+
+[教学资源](https://zzclass.cc/resources.html) 只提供三个随软件附送的示例。文件位于 [docs/samples](docs/samples)，用户点击试课或下载时才加载。发布前核对它们与软件内置文件的 SHA-256 一致。
+
+- [互动汉字课](https://zzclass.cc/resources.html?lesson=words) 支持在线试课和 HTML 下载。
+- [奶茶试听课](https://zzclass.cc/resources.html?lesson=milk-tea) 提供 PPTX。
+- [图词练习纸](https://zzclass.cc/resources.html?lesson=pairs) 提供 PDF。
+- [目录数据](docs/catalog.js) 中的精品系列仅展示课程目录。商品上架前保留空的 shop 字段。不要将付费文件、私有链接或凭据写入公开仓库。
+
+离线检查依次执行 `node scripts/preview-resources.cjs`、`node tests/resources.cjs` 和 `node tests/smoke.cjs`。预览目录 test-results 仅供测试，发布目录始终为 docs。

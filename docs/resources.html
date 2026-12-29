@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#faf9f3">
+  <meta name="referrer" content="no-referrer">
+  <title>中文教学资源 · 自在课堂 LessonDesk</title>
+  <meta name="description" content="下载中文课堂互动课件、练习纸和试听课 PPT，浏览生活中文和拼音系列。免费课件无需注册。">
+  <link rel="icon" href="./assets/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./resources.css">
+  <script defer src="./site.js"></script>
+  <script defer src="./catalog.js"></script>
+  <script defer src="./resources.js"></script>
+</head>
+<body id="top" data-files="./samples/" data-preview="./samples/">
+  <a class="skip" href="#main">跳到正文</a>
+  <header class="site-header">
+    <div class="wrap header-bar">
+      <a class="brand" href="./index.html#top"><img src="./assets/logo.svg" width="42" height="42" alt="">LessonDesk</a>
+      <nav aria-label="主导航" id="nav">
+        <a href="./index.html#features">产品功能</a>
+        <a href="./index.html#demo">互动演示</a>
+        <a aria-current="page" href="./resources.html">教学资源</a>
+        <a href="./index.html#faq">常见问题</a>
+      </nav>
+      <a class="btn solid top-action" href="./index.html#download"><svg class="icon" aria-hidden="true"><use href="./assets/symbols.svg#download"/></svg>下载</a>
+      <button type="button" class="toggle" aria-label="导航菜单" aria-expanded="false" aria-controls="nav" hidden>
+        <svg class="icon" aria-hidden="true"><use href="./assets/symbols.svg#menu"/></svg>
+      </button>
+    </div>
+  </header>
+  <main id="main" class="wrap">
+    <div class="intro-row">
+      <div>
+        <h1>中文<span>教学资源<svg viewBox="0 0 260 22" preserveAspectRatio="none" aria-hidden="true"><path d="M4 13Q74 -1 172 3T255 12Q141 3 12 20Q-3 21 4 13Z"/></svg></span></h1>
+        <p>这 3 份课件已随软件附送，也可以在这里单独下载。</p>
+      </div>
+      <label class="searchbox">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+        <input type="search" id="search" aria-label="搜索课件" placeholder="搜课件、知识点或场景" autocomplete="off">
+      </label>
+    </div>
+    <section aria-label="资源目录">
+      <div class="tools">
+        <div class="switches" role="group" aria-label="资源类型">
+          <button data-kind="all" aria-pressed="true">全部资源</button>
+          <button data-kind="free" aria-pressed="false">免费课件</button>
+          <button data-kind="series" aria-pressed="false">精品系列</button>
+        </div>
+        <div class="selectors">
+          <select id="topic" aria-label="主题"><option value="">全部主题</option></select>
+          <select id="level" aria-label="水平"><option value="">全部水平</option></select>
+          <select id="format" aria-label="格式"><option value="">全部格式</option></select>
+        </div>
+      </div>
+      <div class="result-line" hidden><span id="count-info" role="status"></span><button class="clear">清空筛选</button></div>
+      <div class="shelf"></div>
+      <div class="empty" hidden><h2>没有找到匹配的资源</h2><p>试试“点单”“汉字”，或者减少筛选条件。</p></div>
+      <noscript>请开启 JavaScript 查看资源目录。</noscript>
+    </section>
+    <aside class="usage">免费课件可独立使用，也可以导入自在课堂。<a href="./index.html#download">下载教学工作台 →</a></aside>
+    <dialog aria-labelledby="resource-title">
+      <form method="dialog"><button aria-label="关闭详情">×</button></form>
+      <div class="detail"></div>
+    </dialog>
+  </main>
+  <footer class="wrap">
+    <a href="./index.html" class="brand"><img src="./assets/logo.svg" width="28" height="28" alt="">LessonDesk</a>
+    <span>© 2026 LessonDesk</span>
+    <a href="#top" class="back">回到顶部 <svg class="icon" aria-hidden="true"><use href="./assets/symbols.svg#up"/></svg></a>
+  </footer>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "f23033d679e5417885b36717c007c3db"}'></script><!-- End Cloudflare Web Analytics -->
+<svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0" aria-hidden="true">
+  <defs>
+    <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M20 0H0V20" stroke="#fff" opacity=".24" fill="none"/>
+    </pattern>
+    <g id="star" fill="#f7b341"><path d="M0-12Q1-1 10 0Q1 2 0 12Q-1 2-10 0Q-1-1 0-12"/></g>
+    <g id="tile">
+      <rect x="-46" y="-43" width="92" height="92" rx="10" fill="#123e3540"/>
+      <rect x="-46" y="-47" width="92" height="92" rx="10" fill="currentColor"/>
+      <path d="M-37-1H37M0-38V36M-37-38 37 36M-37 36 37-38" stroke="#876f4b" stroke-dasharray="4 4" opacity=".38"/>
+    </g>
+  </defs>
+  <symbol id="art-pairs" viewBox="0 0 360 176">
+    <rect width="360" height="176" fill="#b7d8bf"/><rect width="360" height="176" fill="url(#grid)"/>
+    <g transform="translate(130 88) rotate(-10)"><use href="#tile" color="#fff9e7"/><text text-anchor="middle" y="22" fill="#194d3b" font-family="STSong,serif" font-size="67" font-weight="bold">大</text></g>
+    <g transform="translate(231 90) rotate(9)"><use href="#tile" color="#ffdc86"/><text text-anchor="middle" y="21" fill="#194d3b" font-family="STSong,serif" font-size="67" font-weight="bold">小</text></g>
+    <use href="#star" x="67" y="107"/><use href="#star" x="294" y="55"/>
+    <path d="M293 107l18-4m-22 14 15 6M77 63l-18-9" stroke="#296544" stroke-width="3" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="art-daily" viewBox="0 0 360 176">
+    <rect width="360" height="176" fill="#c8dfec"/>
+    <circle cx="255" cy="53" r="28" fill="#ffce6a"/>
+    <path d="M54 76h83q-2-17-20-15-15-35-41-2-22-4-22 17M184 49h38q-2-10-11-7-8-17-18 0-9-2-9 7" fill="#fff9ee"/>
+    <path d="M0 132Q51 77 111 111T238 107T360 88V176H0" fill="#86b594"/>
+    <path d="M0 116Q85 162 199 121T360 117V176H0" fill="#548864"/>
+    <path d="M0 149Q174 128 360 147V176H0" fill="#f2d6ad"/>
+    <g stroke="#253f37" stroke-width="2.6" stroke-linejoin="round">
+      <rect x="77" y="82" rx="6" width="60" height="58" fill="#ffe7aa"/>
+      <path d="M69 89l16-21h45l13 21Z" fill="#d46e51"/>
+      <path d="M96 140v-32h18v32" fill="#577e77"/>
+      <path d="M233 140V91h48v49M241 108h31M241 119h31" fill="#f7f2df"/>
+      <path d="M258 101h34l-15-23h-18" fill="#416954"/>
+      <path d="M129 135V67h104v68" fill="#fff0d3"/>
+      <path d="M126 75l8-19h93l9 19Z" fill="#e2784d"/>
+      <path d="M146 57l-4 17m25-17-2 17m22-17 1 17m19-17 4 17" stroke="#fff6dc" stroke-width="10"/>
+      <rect x="142" y="86" width="78" height="34" fill="#9cc8c0"/>
+      <ellipse cx="315" cy="107" rx="15" ry="27" fill="#2c7858"/><path d="M315 103v40M315 124l8-10" fill="none"/>
+      <rect x="96" y="105" width="171" height="43" rx="12" fill="#ed9e45"/>
+      <path d="M106 128v-8q0-6 6-6h135q10 0 10 14Z" fill="#fff7d8"/>
+      <path d="M132 114v14m27-14v14m27-14v14m27-14v14m21-14v14M97 135h168"/>
+      <circle cx="126" cy="148" r="10" fill="#335348"/><circle cx="235" cy="148" r="10" fill="#335348"/>
+    </g>
+  </symbol>
+  <symbol id="art-milk-tea" viewBox="0 0 360 176">
+    <rect width="360" height="176" fill="#f6d3bf"/><circle cx="183" cy="89" r="76" fill="#ffe8bf"/>
+    <ellipse cx="181" cy="150" rx="68" ry="7" fill="#d89579"/>
+    <g stroke="#52352d" stroke-width="3" stroke-linejoin="round" transform="rotate(7 180 92)">
+      <path d="M181 62l21-50 10 4-21 50" fill="#3d826d"/>
+      <path d="M141 55h79l-9 89q-25 10-61 0Z" fill="#fffbe9"/>
+      <path d="M146 78q16-8 31-1t38-1l-8 64q-23 7-53 0Z" fill="#d99b64" stroke="none"/>
+      <rect x="136" y="48" width="89" height="13" rx="6" fill="#fff9ea"/>
+      <g fill="#49332e"><circle cx="164" cy="133" r="5"/><circle cx="182" cy="135" r="5"/><circle cx="199" cy="132" r="5"/><circle cx="190" cy="119" r="5"/><circle cx="172" cy="119" r="5"/></g>
+      <path d="M158 72l3 31" stroke="#fff" stroke-linecap="round" opacity=".8"/>
+    </g>
+    <use href="#star" x="105" y="72"/><use href="#star" x="260" y="99"/>
+    <path d="M119 53l-11-14M128 48l-3-17m123 39 14-13m-11 23 21-5" fill="none" stroke="#b35b42" stroke-linecap="round" stroke-width="3"/>
+  </symbol>
+  <symbol id="art-tones" viewBox="0 0 360 176">
+    <rect width="360" height="176" fill="#dedcf3"/>
+    <g transform="translate(0 8)">
+      <path d="M0 53h360M0 78h360M0 103h360M0 128h360" stroke="#8077bc" stroke-width="1" opacity=".45"/>
+      <path d="M47 36h45m33 7 36-17m34 4 18 15 19-21m31 2 40 17" fill="none" stroke="#64549c" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+      <g font-family="Georgia,serif" font-size="90" text-anchor="middle" font-style="italic" font-weight="bold">
+        <text x="70" y="106" fill="#3554a4">a</text><text x="142" y="106" fill="#1c755e">a</text><text x="213" y="106" fill="#af532c">a</text><text x="284" y="106" fill="#a8345d">a</text>
+      </g>
+    </g>
+  </symbol>
+  <symbol id="art-words" viewBox="0 0 360 176">
+    <rect width="360" height="176" fill="#215946"/><rect width="360" height="176" fill="url(#grid)" opacity=".3"/>
+    <g transform="translate(181 89) rotate(-5)">
+      <path d="M0-32Q-47-57-108-43v90Q-55 31 0 54Q53 31 108 47v-90Q53-57 0-32Z" fill="#f0af54" stroke="#142f2a" stroke-width="3"/>
+      <path d="M0-40Q-46-67-103-54v90Q-44 23 0 44Q42 23 103 36v-90Q44-67 0-40Z" fill="#fff6de" stroke="#183f33" stroke-width="2.4"/>
+      <path d="M0-40V44" stroke="#dfcfab" stroke-width="3"/>
+      <text text-anchor="middle" fill="#294a39" font-size="48" font-family="STSong,serif" x="-54" y="8">好</text>
+      <text text-anchor="middle" fill="#294a39" font-size="48" font-family="STSong,serif" x="52" y="8">看</text>
+      <path d="M63-58v26l9-6 8 6v-26" fill="#e67649"/>
+    </g>
+    <use href="#star" x="51" y="68"/><use href="#star" x="307" y="103"/>
+  </symbol>
+</svg>
+</body>
+</html>
