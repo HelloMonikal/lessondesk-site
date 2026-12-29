@@ -78,7 +78,7 @@ const pages = pathToFileURL(path.join(root, "resources.html")).href;
     assert(page.url().endsWith("?lesson=pairs"));
     await page.screenshot({ path: path.join(root, "..", "free.png") });
     const list = await page.evaluate(() => materials.filter((x) => x.files));
-    const allowed = ["milk-tea.pptx", "pairs.pdf", "words.html"];
+    const allowed = ["milk-tea.pptx", "pairs.pdf", "words.bin"];
     assert.deepEqual(
       list.flatMap((x) => x.files.map((f) => f[1])).sort(),
       allowed,
@@ -100,12 +100,14 @@ const pages = pathToFileURL(path.join(root, "resources.html")).href;
             .readFileSync(await download.path())
             .equals(fs.readFileSync(path.join(root, "samples", file))),
         );
+        if (fmt === "HTML")
+          assert(download.suggestedFilename().endsWith(".html"));
         console.log("download", file);
       }
       if (item.files[0][0] === "HTML") {
         await el(".resource-actions button").click();
         const frame = page.frameLocator("iframe");
-        await frame.locator("body").waitFor();
+        await frame.locator("#root button").first().waitFor();
         assert((await frame.locator("body").innerText()).trim().length > 10);
         await page.screenshot({
           path: path.join(root, "..", "preview-" + item.id + ".png"),
@@ -139,6 +141,32 @@ const pages = pathToFileURL(path.join(root, "resources.html")).href;
     await page.frameLocator("iframe").locator("body").waitFor();
     await page.keyboard.press("Escape");
     await el("dialog").waitFor({ state: "hidden" });
+    // Exercise the deployed fetch path, including retry, without external traffic.
+    let requests = 0;
+    const site = path.resolve(__dirname, "../docs");
+    await page.route("https://test.invalid/**", (route) => {
+      const name = new URL(route.request().url()).pathname.slice(1);
+      if (name === "samples/words.bin" && ++requests === 1)
+        return route.fulfill({ status: 503, body: "Unavailable" });
+      return route.fulfill({ path: path.join(site, name) });
+    });
+    await page.route("https://static.cloudflareinsights.com/**", (route) =>
+      route.abort(),
+    );
+    await page.goto("https://test.invalid/resources.html?lesson=words");
+    await page.getByText("重新加载").click();
+    const [lesson] = await Promise.all([
+      page.waitForEvent("download"),
+      page.getByRole("link", { name: "下载 HTML", exact: true }).click(),
+    ]);
+    assert.equal(lesson.suggestedFilename(), "一字多词·互动汉字课.html");
+    assert.deepEqual(
+      fs.readFileSync(await lesson.path()),
+      fs.readFileSync(path.join(site, "samples/words.bin")),
+    );
+    await page.getByText("在线试课").click();
+    await page.frameLocator("iframe").locator("#root button").first().waitFor();
+    assert.equal(requests, 2);
     assert.deepEqual(errors, []);
     console.log(
       "PASS local lesson shelf, preview, downloads, filters, shop, deep links and layout",

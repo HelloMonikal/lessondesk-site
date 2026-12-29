@@ -22,7 +22,7 @@ GitHub Pages 从 `main` 的 `/docs` 发布。页面使用相对路径，无需�
 
 [教学资源](https://zzclass.cc/resources.html) 只提供三个随软件附送的示例。文件位于 [docs/samples](docs/samples)，用户点击试课或下载时才加载。发布前核对它们与软件内置文件的 SHA-256 一致。
 
-- [互动汉字课](https://zzclass.cc/resources.html?lesson=words) 支持在线试课和 HTML 下载。
+- [互动汉字课](https://zzclass.cc/resources.html?lesson=words) 支持在线试课和 HTML 下载。源文件按原始字节保存为 words.bin，避免托管平台向课件添加网页统计脚本。预览和下载使用同一份 HTML 数据。
 - [奶茶试听课](https://zzclass.cc/resources.html?lesson=milk-tea) 提供 PPTX。
 - [图词练习纸](https://zzclass.cc/resources.html?lesson=pairs) 提供 PDF。
 - [目录数据](docs/catalog.js) 中的精品系列仅展示课程目录。商品上架前保留空的 shop 字段。不要将付费文件、私有链接或凭据写入公开仓库。

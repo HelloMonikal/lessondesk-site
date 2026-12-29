@@ -7,7 +7,7 @@ const materials = [
     level: "初级",
     summary: "从好、看、说、吃、来、去出发，拼词造句。",
     unit: "6 个汉字",
-    files: [["HTML", "words.html", "一字多词·互动汉字课.html"]],
+    files: [["HTML", "words.bin", "一字多词·互动汉字课.html"]],
     prompt: "你喜欢看什么？",
     model: "我喜欢看电影。",
     tip: "先认读“好”和“看”，再把两个字拼成“好看”。请学生用这两个字描述最近看过的电影。",

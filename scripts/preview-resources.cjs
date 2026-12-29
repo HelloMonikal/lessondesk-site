@@ -15,14 +15,14 @@ for (const file of ["index.html", "resources.html"]) {
     );
   fs.writeFileSync(name, html);
 }
-const samples = ["words.html", "pairs.pdf", "milk-tea.pptx"];
+const samples = ["words.bin", "pairs.pdf", "milk-tea.pptx"];
 console.log(path.join(dest, "resources.html"));
 // file: pages cannot reliably force downloads of other file: URLs in Chrome.
 // Supply blob links for this standalone local copy only.
 const urls = {};
 for (const filename of samples) {
   const type = {
-    ".html": "text/html;charset=utf-8",
+    ".bin": "text/html;charset=utf-8",
     ".pdf": "application/pdf",
     ".pptx":
       "application/vnd.openxmlformats-officedocument.presentationml.presentation",
@@ -52,8 +52,8 @@ for (const file of ["index.html", "resources.html"]) {
   const html = fs
     .readFileSync(name, "utf8")
     .replace(
-      '<script defer src="./catalog.js">',
-      '<script defer src="./offline.js"></script><script defer src="./catalog.js">',
+      '<script defer src="./catalog.js?v=2">',
+      '<script defer src="./offline.js"></script><script defer src="./catalog.js?v=2">',
     )
     .replace("</body>", sprites + "</body>")
     .replaceAll("./assets/symbols.svg#", "#");

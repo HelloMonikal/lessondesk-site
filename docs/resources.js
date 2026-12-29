@@ -2,7 +2,6 @@
 
 // Downloads and previews use the same three on-demand public files.
 const fileBase = document.body.dataset.files || "";
-const previewBase = document.body.dataset.preview || "";
 const localFile = location.protocol === "file:" && window.localUrl;
 const shelf = find(".shelf");
 const dialog = find("dialog");
@@ -132,22 +131,50 @@ function render() {
 function matchesKind(item, key) {
   return key === "all" || (key === "series") === isSeries(item);
 }
-function renderFree(item) {
+// Serve the lesson as bytes so the hosting service cannot append page analytics.
+const lessonUrls = new Map();
+async function renderFree(item) {
   if (!fileBase && !localFile) {
     detail.append(element("p", "notice", "免费课件即将开放下载。"));
     return;
   }
   const actions = element("div", "resource-actions");
   for (const [type, path, name] of item.files) {
-    const url = localFile ? localFile(path) : fileBase + path;
-    if (type === "HTML" && (localFile || previewBase)) {
+    let url = localFile ? localFile(path) : fileBase + path;
+    if (type === "HTML") {
+      if (!localFile && !lessonUrls.has(path)) {
+        const loading = element("p", "notice", "正在加载互动课件…");
+        loading.setAttribute("role", "status");
+        detail.append(loading);
+        try {
+          const response = await fetch(url, {
+            signal: AbortSignal.timeout(30000),
+          });
+          if (!response.ok) throw Error();
+          const bytes = await response.arrayBuffer();
+          if (!loading.isConnected) return;
+          lessonUrls.set(
+            path,
+            URL.createObjectURL(
+              new Blob([bytes], { type: "text/html;charset=utf-8" }),
+            ),
+          );
+          loading.remove();
+        } catch {
+          const retry = element("button", "btn outline", "重新加载");
+          retry.onclick = showDetails;
+          loading.replaceChildren("课件加载失败，请检查网络。", retry);
+          return;
+        }
+      }
+      if (!localFile) url = lessonUrls.get(path);
       const preview = element("button", "btn outline", "在线试课");
       preview.onclick = () => {
         const frame = element("iframe", "player");
         frame.title = item.title;
         frame.setAttribute("sandbox", "allow-scripts");
         frame.referrerPolicy = "no-referrer";
-        frame.src = localFile ? url : previewBase + path;
+        frame.src = url;
         const back = element("button", "btn outline", "返回课件介绍");
         back.onclick = showDetails;
         const bar = element("div", "player-bar");
