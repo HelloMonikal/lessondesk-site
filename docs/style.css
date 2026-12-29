@@ -271,3 +271,5 @@ footer .brand { font-size: 18px; color: var(--ink); gap: 8px; letter-spacing: -.
   * { transition: none !important; }
   a:hover, button:hover { transform: none !important; }
 }
+.usage-note { font-size: 12px; line-height: 1.8; text-align: center; color: var(--muted); padding-bottom: 24px; }
+.usage-note button { color: var(--green); margin-left: 8px; text-decoration: underline; text-underline-offset: 3px; }

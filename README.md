@@ -28,3 +28,9 @@ GitHub Pages 从 `main` 的 `/docs` 发布。页面使用相对路径，无需�
 - [目录数据](docs/catalog.js) 中的精品系列仅展示课程目录。商品上架前保留空的 shop 字段。不要将付费文件、私有链接或凭据写入公开仓库。
 
 离线检查依次执行 `node scripts/preview-resources.cjs`、`node tests/resources.cjs` 和 `node tests/smoke.cjs`。预览目录 test-results 仅供测试，发布目录始终为 docs。
+
+## 匿名操作统计
+
+仅在 zzclass.cc 生效。未接入服务时 `_ldstats/status.json` 返回关闭状态，访问和下载仍可正常使用。服务启用后，仅提交固定操作代号或页面类别与上次访问间隔，不提交网址参数、来源、课件内容或访客标识。浏览器只为此功能保存上次访问日和关闭偏好。页脚可关闭操作统计，也尊重 DNT 和 GPC。原有 Cloudflare Web Analytics 独立运行。
+
+访客按北京时间估算，跨设备或清除浏览器数据可能重复计数。下载统计为按钮点击。运行 `node tests/metrics.cjs` 可离线核验上报范围和关闭开关。
