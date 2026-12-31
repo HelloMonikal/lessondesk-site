@@ -110,7 +110,22 @@ function setupLesson() {
   find("#lesson").hidden = false;
 }
 
+function setupDirectDownloads() {
+  const mac = find("#installer");
+  const win = find("#installer-win");
+  if (!mac || !win) return;
+  const forWindows = /Windows/i.test(navigator.userAgent);
+  for (const link of all("[data-download-auto]")) {
+    link.href = forWindows ? win.href : mac.href;
+    link.dataset.download = forWindows ? "win" : "mac";
+    link.title = forWindows
+      ? "直接下载 Windows x64 安装包"
+      : "直接下载 Mac（Apple 芯片）安装包";
+  }
+}
+
 setupNavigation();
+setupDirectDownloads();
 const activation = find("#activation");
 if (activation) {
   const revealActivation = () => {

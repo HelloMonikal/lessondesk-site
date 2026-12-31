@@ -32,6 +32,7 @@ const pages = pathToFileURL(path.join(root, "resources.html")).href;
       await page.setViewportSize({ width, height });
       await page.mouse.move(1, 1);
       await el(".material").first().waitFor();
+      assert.match(await el(".intro-row h1").innerText(), /自用课件/);
       assert.equal(await el(".material").count(), 5);
       assert(
         await el(".material-cover")

@@ -4,13 +4,13 @@
 
 自在课堂 LessonDesk 是独立语言教师的本地教学工作台。教师可以按主题整理课件，在浏览器里切换教材与互动练习，课后再为每位学生记下进度。支持 Apple 芯片 Mac 和 Windows x64。
 
-请在[官网下载区](https://zzclass.cc/#download)选择 Mac 版 DMG 或 Windows 版 EXE。校验值见对应版本的 SHA256SUMS.txt。GitHub 自动生成的 Source code 压缩文件只含网站文件。
+请在[官网首屏下载按钮](https://zzclass.cc/#download)选择 Mac 版 DMG 或 Windows 版 EXE。校验值见对应版本的 SHA256SUMS.txt。GitHub 自动生成的 Source code 压缩文件只含网站文件。
 
 ## 网站维护
 
 GitHub Pages 从 `main` 的 `/docs` 发布。页面使用相对路径，无需构建。用静态 HTTP 服务打开 `docs/` 目录即可预览。互动示例课使用虚构学生和自制内容，刷新即重置。
 
-主下载按钮是 Cloudflare R2 桶的自定义域名 `dl.zzclass.cc`，直接写在 `docs/index.html`：`https://dl.zzclass.cc/LessonDesk-<版本号>-<arm64.dmg|x64.exe>`。`release-state` 的 `data-version` 和显示文案同步改。不再有网盘备用链接。页面上不写云厂商的名字。GitHub Release 只用于「更新说明与文件校验」（`#releases`）。下载区下方有《安装与首次打开说明》的飞书文档入口（`#install-guide`，指向 https://my.feishu.cn/wiki/LdEMwWwzLiNNWrkoynDcSdiB6Hd ）。页面尾部有 Cloudflare Web Analytics 的统计 snippet（site token f23033d6…，无 Cookie 页面统计，在 Cloudflare 后台 Web Analytics 查看）。
+主下载按钮是 Cloudflare R2 桶的自定义域名 `dl.zzclass.cc`，直接写在 `docs/index.html`：`https://dl.zzclass.cc/LessonDesk-<版本号>-<arm64.dmg|x64.exe>`。`release-state` 的 `data-version` 和显示文案同步改。不再有网盘备用链接。页面上不写云厂商的名字。GitHub Release 只用于「更新说明与文件校验」（`#releases`）。首屏标题下的主按钮直接是「下载 Mac 版」「下载 Windows 版」，下方就是《安装与首次打开说明》的飞书文档入口（`#install-guide`，指向 https://my.feishu.cn/wiki/LdEMwWwzLiNNWrkoynDcSdiB6Hd ）。导航和 Free 卡片的通用下载 CTA 直接指向安装包，不再跳到页底；`site.js` 会按当前系统选择 Mac / Windows 安装包（无 JavaScript 时默认 Mac DMG，手动点首屏的两个平台按钮即可）。页面尾部有 Cloudflare Web Analytics 的统计 snippet（site token f23033d6…，无 Cookie 页面统计，在 Cloudflare 后台 Web Analytics 查看）。
 
 发新版：LessonDesk 仓库 push 版本 tag 后，`Build Installers` workflow 会自动构建、上传 R2、改本仓库的版本号/两个主链接/`tests/smoke.cjs` 的 `fallback`，并建 lessondesk-site 的 GitHub Release。手动改时可照同样的位置改，然后 `node tests/smoke.cjs`。
 
@@ -20,7 +20,7 @@ GitHub Pages 从 `main` 的 `/docs` 发布。页面使用相对路径，无需�
 
 ## 教学资源中心
 
-[教学资源](https://zzclass.cc/resources.html) 只提供三个随软件附送的示例。文件位于 [docs/samples](docs/samples)，用户点击试课或下载时才加载。发布前核对它们与软件内置文件的 SHA-256 一致。
+[教学资源](https://zzclass.cc/resources.html) 页面标题标注「（自用课件）」，只提供三个随软件附送的示例。文件位于 [docs/samples](docs/samples)，用户点击试课或下载时才加载。发布前核对它们与软件内置文件的 SHA-256 一致。
 
 - [互动汉字课](https://zzclass.cc/resources.html?lesson=words) 支持在线试课和 HTML 下载。源文件按原始字节保存为 words.bin，避免托管平台向课件添加网页统计脚本。预览和下载使用同一份 HTML 数据。
 - [奶茶试听课](https://zzclass.cc/resources.html?lesson=milk-tea) 提供 PPTX。

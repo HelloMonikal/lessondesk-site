@@ -70,8 +70,10 @@
       if (!event.isTrusted) return;
       const button = event.target.closest("a,button");
       if (!button) return;
-      if (button.id === "installer") record("mac");
-      if (button.id === "installer-win") record("win");
+      if (button.id === "installer" || button.dataset.download === "mac")
+        record("mac");
+      if (button.id === "installer-win" || button.dataset.download === "win")
+        record("win");
       if (button.matches(".shop")) record("shop");
       if (button.matches(".resource-actions button")) record("preview");
       if (button.matches(".resource-actions a[download]")) {

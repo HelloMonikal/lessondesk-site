@@ -20,6 +20,48 @@ async function run(browser) {
   const fallback = "1.0.0-beta.1.6";
   const primary = suffix => "https://dl.zzclass.cc/LessonDesk-" + fallback + "-" + suffix;
   async function verifyLinks(target) {
+    const download = await target.locator("#download").evaluate((node) => ({
+      top: node.getBoundingClientRect().top + scrollY,
+      bottom: node.getBoundingClientRect().bottom + scrollY,
+    }));
+    const guideTop = await target
+      .locator("#install-guide")
+      .evaluate((node) => node.getBoundingClientRect().top + scrollY);
+    const featuresTop = await target
+      .locator("#features")
+      .evaluate((node) => node.getBoundingClientRect().top + scrollY);
+    const heroTop = await target
+      .locator(".hero")
+      .evaluate((node) => node.getBoundingClientRect().top + scrollY);
+    assert.equal(download.top, heroTop);
+    assert.equal(await target.locator("#download.hero").count(), 1);
+    assert(guideTop < featuresTop, "安装必读应在产品功能之前");
+    assert(guideTop >= download.bottom && guideTop - download.bottom <= 80,
+      "安装必读应紧跟首屏标题区");
+    assert.equal(await target.locator('a[href="#download"]').count(), 0);
+    assert.match(
+      await target.locator('#nav a[href="./resources.html"]').innerText(),
+      /教学资源\s*（自用课件）/,
+    );
+    assert.deepEqual(
+      (await target.locator(".hero .actions .btn").allInnerTexts()).map((text) =>
+        text.replace(/\s+/g, " ").trim()),
+      ["下载 Mac 版", "下载 Windows 版", "体验示例课"],
+    );
+    const direct = target.locator("[data-download-auto]");
+    const expectedPlatform = await target.evaluate(() =>
+      /Windows/i.test(navigator.userAgent) &&
+      document.querySelector("[data-download-auto]")?.dataset.download === "win"
+        ? "x64.exe"
+        : "arm64.dmg");
+    if (await direct.first().getAttribute("data-download"))
+      assert.equal(
+        await direct.first().getAttribute("data-download"),
+        expectedPlatform === "x64.exe" ? "win" : "mac",
+      );
+    assert.equal(await direct.count(), 2);
+    for (let i = 0; i < 2; i++)
+      assert.equal(await direct.nth(i).getAttribute("href"), primary(expectedPlatform));
     for (const [id, suffix] of [["#installer","arm64.dmg"],["#installer-win","x64.exe"]]) {
       const link = target.locator(id);
       assert(await link.isVisible());
@@ -100,13 +142,27 @@ async function run(browser) {
     await $('a[href="#activation"]').click();
     await $("#activation[open]").waitFor();
     if ([1440,390].includes(width)) await shot($("#plans"), "plans-" + width);
-    await $('.actions a[href="#download"]').click();
-    assert(page.url().endsWith("#download"));
     await fits();
     await $(".back").click();
     assert(page.url().endsWith("#top"));
     console.log(width + "x" + height, "navigation / lesson / FAQ / layout OK");
   }
+
+  await page.addInitScript(() =>
+    Object.defineProperty(navigator, "userAgent", {
+      value: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/120.0.0.0",
+    }),
+  );
+  await page.goto(site);
+  assert.equal(
+    await $(".site-header [data-download-auto]").getAttribute("href"),
+    primary("x64.exe"),
+  );
+  assert.equal(
+    await $(".site-header [data-download-auto]").getAttribute("data-download"),
+    "win",
+  );
+  console.log("Windows user-agent picks the EXE download");
 
   const plain = await browser.newPage({ javaScriptEnabled: false, viewport: {width: 390, height: 844} });
   await plain.route("**/*", route => {
